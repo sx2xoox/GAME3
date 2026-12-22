@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>반반 무 많이</title>
+<meta name="claude:search" content="닭이 몰려오는 도트 슈팅 게임. 치킨집 배달부가 되어 무기 두 개를 반반으로 골라 동시에 쏘고, 치킨무를 모아 무적이 된다. 3단계 21웨이브와 보스 셋, 적 도감, 난이도 세 가지. 키보드, 마우스, 터치로 조작하는 치킨 인베이더즈풍 아케이드 슈팅.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#96253a;color:#fff8e4;display:grid;place-items:center;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+canvas{display:block;outline:0;-webkit-touch-callout:none}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;justify-items:center;background:#96253a;text-align:center;padding:24px;z-index:2}
+#load p{margin:0;font-weight:700}#pan{width:208px;height:24px;background:#4d1428;padding:4px}#oil{height:100%;width:0;background:#ffd23f}
+#load button{font:inherit;font-weight:700;min-height:44px;padding:0 22px;border:0;background:#ffd23f;color:#4d1428;cursor:pointer}#load button:focus-visible{outline:3px solid #fff8e4;outline-offset:3px}
+[hidden]{display:none!important}#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style></head><body>
+<canvas id="game" tabindex="0" role="application" aria-label="반반 무 많이. 방향키로 움직이고 Z로 발사합니다. 메뉴는 방향키와 Enter로 고릅니다."></canvas>
+<div id="say" aria-live="polite"></div>
+<div id="load"><p id="lt">기름 예열 중</p><div id="pan"><div id="oil"></div></div><button id="retry" hidden>다시 열기</button></div>
+<script type="module" src="src/main.js"></script>
+</body></html>

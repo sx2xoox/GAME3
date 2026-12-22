@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+import {newGame,step,useStar,useCola,kill,mk,nextStage} from '../src/game.js';import {WKEYS,ENEMIES,BOSSES,STAGES,W} from '../src/data.js';import A from '../src/atlas.js';import {run,lcg} from './bot.mjs';
+const idle={dx:0,dy:0,fire:true};
+const arena=(o={})=>{const G=newGame({rnd:lcg(3),...o});G.state='play';G.wave=0;G.more=[];return G};
+test('순한맛을 처음부터 끝까지 깰 수 있다',()=>{const r=run({seed:77,diff:'mild'});assert.equal(r.G.state,'ending');assert.ok(r.G.total.kills>200)});
+test('무기 8종이 각각 단독으로 닭을 잡는다',()=>{for(const k of WKEYS){const G=arena();G.slots=[{k,lv:1,cd:0},{k,lv:1,cd:0}];const e=mk(G,'hen',{form:'x',n:1},0);Object.assign(e,{x:G.p.x,y:G.p.y-120,delay:0});G.E.push(e);for(let i=0;i<400&&e.hp>0;i++){G.p.inv=99;step(G,idle)}assert.ok(e.hp<=0,k)}});
+test('모든 단계의 적과 보스에 그림이 있다',()=>{for(const s of STAGES)for(const w of s.waves){if(w.boss)assert.ok(BOSSES[w.boss]);else for(const g of[...w.g,...(w.r||[])]){assert.ok(ENEMIES[g.e]);assert.ok(A[g.e+'0'])}}for(const k of WKEYS)assert.ok(A['i_'+k])});
+test('냄비는 냄비부터 벗겨진다',()=>{const G=arena(),e=mk(G,'pot',{form:'x',n:1},0);assert.ok(e.armor>0)});
+test('무 10개로 무적, 그동안 맞지 않는다',()=>{const G=arena();G.p.inv=0;G.mu=9;useStar(G);assert.equal(G.star,0);G.mu=10;useStar(G);assert.ok(G.star>0);const l=G.lives;kill(G);assert.equal(G.lives,l)});
+test('콜라는 적 탄을 지우고 한 병 준다',()=>{const G=arena();G.EB.push({s:'egg',x:20,y:20,vx:0,vy:0,r:3,t:0});const n=G.cola;useCola(G);assert.equal(G.EB.length,0);assert.equal(G.cola,n-1)});
+test('목숨이 다하면 끝난다',()=>{const G=arena();G.lives=1;G.p.inv=0;G.E.push(Object.assign(mk(G,'hen',{form:'x',n:1},0),{x:20,y:40,delay:0}));kill(G);for(let i=0;i<200;i++)step(G,idle);assert.equal(G.state,'over')});
+test('심야 영업은 3단계 뒤 1단계로 돌아간다',()=>{const G=newGame({endless:true,stage:2});nextStage(G);assert.equal(G.stage,0);assert.equal(G.loop,1);assert.equal(G.state,'inter')});
+test('배달부는 화면 밖으로 나가지 않는다',()=>{const G=arena();for(let i=0;i<300;i++)step(G,{dx:1,dy:1});assert.ok(G.p.x<=W-13)});
