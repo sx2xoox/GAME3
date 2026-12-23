@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:#96253a;color:#fff8e4;display:grid;place-items:center;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{background:#0d1a24;color:#fff8e4;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}#safe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 canvas{display:block;outline:0;-webkit-touch-callout:none}
 #load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;justify-items:center;background:#96253a;text-align:center;padding:24px;z-index:2}
 #load p{margin:0;font-weight:700}#pan{width:208px;height:24px;background:#4d1428;padding:4px}#oil{height:100%;width:0;background:#ffd23f}
@@ -13,7 +13,7 @@ canvas{display:block;outline:0;-webkit-touch-callout:none}
 [hidden]{display:none!important}#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style></head><body>
 <canvas id="game" tabindex="0" role="application" aria-label="반반 무 많이. 방향키로 움직이고 Z로 발사합니다. 메뉴는 방향키와 Enter로 고릅니다."></canvas>
-<div id="say" aria-live="polite"></div>
+<div id="safe"></div><div id="say" aria-live="polite"></div>
 <div id="load"><p id="lt">기름 예열 중</p><div id="pan"><div id="oil"></div></div><button id="retry" hidden>다시 열기</button></div>
 <script type="module" src="src/main.js"></script>
 </body></html>

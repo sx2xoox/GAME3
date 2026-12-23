@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-import {newGame,step,useStar,useCola,kill,mk,nextStage} from '../src/game.js';import {WKEYS,ENEMIES,BOSSES,STAGES,W} from '../src/data.js';import A from '../src/atlas.js';import {run,lcg} from './bot.mjs';
+import {newGame,step,useStar,useCola,kill,mk,nextStage} from '../src/game.js';import {WKEYS,ENEMIES,BOSSES,STAGES,W,H,setWorld} from '../src/data.js';import A from '../src/atlas.js';import {run,lcg} from './bot.mjs';
 const idle={dx:0,dy:0,fire:true};
 const arena=(o={})=>{const G=newGame({rnd:lcg(3),...o});G.state='play';G.wave=0;G.more=[];return G};
 test('순한맛을 처음부터 끝까지 깰 수 있다',()=>{const r=run({seed:77,diff:'mild'});assert.equal(r.G.state,'ending');assert.ok(r.G.total.kills>200)});
@@ -11,3 +11,4 @@ test('콜라는 적 탄을 지우고 한 병 준다',()=>{const G=arena();G.EB.p
 test('목숨이 다하면 끝난다',()=>{const G=arena();G.lives=1;G.p.inv=0;G.E.push(Object.assign(mk(G,'hen',{form:'x',n:1},0),{x:20,y:40,delay:0}));kill(G);for(let i=0;i<200;i++)step(G,idle);assert.equal(G.state,'over')});
 test('심야 영업은 3단계 뒤 1단계로 돌아간다',()=>{const G=newGame({endless:true,stage:2});nextStage(G);assert.equal(G.stage,0);assert.equal(G.loop,1);assert.equal(G.state,'inter')});
 test('배달부는 화면 밖으로 나가지 않는다',()=>{const G=arena();for(let i=0;i<300;i++)step(G,{dx:1,dy:1});assert.ok(G.p.x<=W-13)});
+test('화면 비율이 달라도 대형이 전장 안에 선다',()=>{for(const[w,h,t,p]of[[270,585,38,84],[640,360,8,20],[860,360,8,20]]){setWorld(w,h,t,p);const G=newGame({rnd:lcg(5)});for(let i=0;i<400;i++){G.p.inv=99;step(G,{dx:0,dy:0})}assert.ok(G.E.length>=14);for(const e of G.E)assert.ok(e.x>8&&e.x<w-8&&e.y>0,`${w}: ${e.x},${e.y}`)}setWorld(270,360)});

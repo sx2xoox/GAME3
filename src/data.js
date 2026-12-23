@@ -1,7 +1,10 @@
 // 손맛 의도
 // 젓가락=정직한 연사, 튀김가루=붙어야 센 산탄, 양념포=느리지만 뭉친 적을 태움, 생맥주=버티고 지지는 줄기,
 // 떡사리=벽을 이용하는 튕김, 파채=조준을 덜어주는 유도, 뒤집개=두 번 때리는 왕복, 전기구이=줄줄이 감전
-export const W=270,H=360;
+// 전장은 창 전체다. 세로를 360에 맞추고 가로는 창 비율을 따른다(세로 화면은 가로 270 기준).
+// TOP=대형이 비켜야 할 위쪽 여백, FLOOR=배달부가 내려갈 수 있는 끝, WX=기준 폭 대비 넓이(1~2.3), K=0~1
+export let W=270,H=360,TOP=0,FLOOR=340,WX=1,K=0;
+export function setWorld(w,h,top=0,pad=20){W=w;H=h;TOP=top;FLOOR=h-pad;WX=Math.max(1,Math.min(2.3,w/270));K=(WX-1)/1.3}
 export const WEAPONS={
  chop:{name:'젓가락',tip:'곧게 빠르게 연사',f:1},
  flour:{name:'튀김가루',tip:'가까울수록 아픈 산탄',f:1.55},
@@ -61,4 +64,4 @@ export const STAGES=[
   {t:'융단 폭격',g:[g('bomber',7,'grid',{cols:7,y:40}),g('turkey',3,'grid',{cols:3,y:88,sx:80,at:90})],r:[g('bomber',8,'eight',{gap:26}),g('fat',3,'grid',{cols:3,y:50,sx:80}),g('fighter',5,'arc',{y:120,at:120})]},
   {t:'전원 집합',g:[g('doctor',2,'grid',{cols:2,y:34,sx:110}),g('duck',4,'grid',{cols:4,y:70}),g('silkie',5,'arc',{y:108,at:60}),g('turkey',2,'grid',{cols:2,y:52,sx:190,at:260}),g('fighter',6,'ring',{r:80,at:480}),g('ostrich',2,'run',{gap:200,at:500})]},
   {t:'치느님',boss:'bossc'}]}];
-export const NEED_DRUM=15,NEED_MU=10;
+export const NEED_DRUM=10,NEED_MU=10;

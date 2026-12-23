@@ -180,12 +180,8 @@ def simple(w,h,*ps,out=True):
     s=Spr(w,h)
     for f,r,*k in ps: s.part(f,r,*(k or [1]))
     return s.outline() if out else s
-S['egg']=simple(10,12,(P((4,1),(5,1),(8,6),(7,9),(5,10),(4,10),(2,9),(1,6)),WHT)); S['gegg']=simple(10,12,(P((4,1),(5,1),(8,6),(7,9),(5,10),(4,10),(2,9),(1,6)),GLD))
-S['begg']=simple(18,20,(U(E(2,4,15,18),E(4,1,13,14)),CRM,3)); S['begg'].dots('#d93a36',(7,8),(10,8),(6,11),(11,11),(8,13),(9,13),(5,14),(12,14)); S['begg1']=simple(18,20,(U(E(2,4,15,18),E(4,1,13,14)),RED,3))
-S['corn']=simple(8,8,(E(1,1,6,6),YEL)); S['shard']=simple(8,8,(P((1,2),(6,1),(5,6),(2,5)),WHT))
-S['feather']=simple(8,14,(P((3,1),(5,3),(6,8),(4,12),(2,8),(1,4)),RED)); S['feather'].dots('#fff8e4',(3,3),(4,5),(4,7),(4,9),(4,10))
-S['chop']=simple(4,16,(R(1,1,2,14),('#ffe0a8','#e8a860','#b06c3a','#6d3630'))); S['chop'].dots('#ff7a62',(1,12),(2,12),(1,13),(2,13))
-S['flour']=simple(6,6,(E(1,1,4,4),('#ffffff','#fff2c8','#f0c878','#d9942a')),out=False); S['sauce']=simple(12,12,(E(1,1,10,10),RED,2)); S['sauce'].dots('#ffffff',(4,3),(3,4)); S['sauce'].dots('#ffe08a',(7,5),(5,8),(8,8))
+S['chop']=simple(4,16,(R(1,1,2,14),('#ffe0a8','#e8a860','#b06c3a','#6d3630'))); S['chop'].dots('#fff2c8',(1,12),(2,12))
+S['flour']=simple(6,6,(E(1,1,4,4),('#ffffff','#fff2c8','#f0c878','#d9942a')),out=False); S['sauce']=simple(12,12,(E(1,1,10,10),ORG,2)); S['sauce'].dots('#ffffff',(4,3),(3,4)); S['sauce'].dots('#ffe08a',(7,5),(5,8),(8,8))
 S['tteok']=simple(10,10,(P((2,1),(7,1),(8,2),(8,7),(7,8),(2,8),(1,7),(1,2)),('#ffffff','#ffeedd','#f0b0a0','#a85050'),2)); 
 S['onion']=simple(4,12,(R(1,1,2,10),GRN)); S['onion'].dots('#ffffff',(1,1),(2,1),(1,2),(2,2),(2,3))
 def spat(): 
@@ -195,7 +191,7 @@ for i in range(4): a=Spr(20,20); a.im=spat().im.rotate(-90*i); S[f'spat{i}']=a
 def drum():
     s=Spr(16,16); s.part(L(2,(3,12),(8,7)),WHT,1); s.part(U(E(1,11,4,14),E(2,12,5,15)),WHT,1); s.part(E(5,1,14,10),('#ffd07a','#d98032','#96482a','#48201c'),3); s.dots('#ffe8b0',(8,3),(9,3),(7,4)); s.dots('#96482a',(10,5),(12,6),(9,7)); return s.outline()
 S['drum']=drum()
-def wingp(): s=Spr(16,16); s.part(P((2,4),(7,1),(13,4),(14,9),(9,8),(8,13),(3,10)),('#ffb08a','#d9402e','#96253a','#4d1428'),2); s.dots('#ffe8b0',(5,4),(6,4),(10,5),(6,9)); return s.outline()
+def wingp(): s=Spr(16,16); s.part(P((2,4),(7,1),(13,4),(14,9),(9,8),(8,13),(3,10)),('#ffe08a','#e8a03a','#a85a2a','#48201c'),2); s.dots('#fff8e4',(5,4),(6,4),(10,5),(6,9)); return s.outline()
 S['wingp']=wingp()
 def mu():
     s=Spr(12,12); s.part(P((1,3),(4,1),(10,1),(10,7),(7,10),(1,10)),('#ffffff','#eefaf4','#a8dcd0','#3f8f94'),1); 
@@ -214,7 +210,7 @@ S['crate']=crate()
 def ic(fn): s=Spr(16,16); fn(s); return s.outline()
 def i1(s): r=('#fff2c8','#ffcf8a','#e8a050','#8a4a30'); s.part(L(2,(4,13),(5,2)),r,1); s.part(L(2,(10,13),(11,2)),r,1); s.dots('#d93a36',(4,12),(5,12),(10,12),(11,12))
 def i2(s): s.part(P((3,5),(12,5),(13,14),(2,14)),WHT,2); s.part(P((4,2),(11,2),(12,5),(3,5)),BLU,1); s.dots('#d9942a',(6,9),(8,8),(10,10),(7,11),(9,12))
-def i3(s): s.part(E(2,3,13,14),RED,3); s.dots('#ffffff',(5,5),(4,6),(5,6)); s.dots('#ffe08a',(8,7),(6,10),(10,10),(9,12))
+def i3(s): s.part(E(2,3,13,14),ORG,3); s.dots('#ffffff',(5,5),(4,6),(5,6)); s.dots('#ffe08a',(8,7),(6,10),(10,10),(9,12))
 def i4(s): s.part(R(2,5,10,14),YEL,2); s.part(U(R(11,7,13,7),R(13,7,13,11),R(11,11,13,11)),STL,1,False); s.part(U(E(1,1,6,6),E(5,0,11,6)),WHT,1)
 def i5(s): s.part(U(E(1,7,7,13),E(8,8,14,14),E(5,1,11,7)),('#ffffff','#ffeedd','#f0b0a0','#a85050'),2)
 def i6(s): 
@@ -222,17 +218,22 @@ def i6(s):
 def i7(s): s.part(L(2,(2,13),(8,7)),BRN,1); s.part(P((6,5),(10,1),(14,5),(10,9)),STL,2); s.dots('#373c4c',(10,3),(9,4),(12,5),(11,6))
 def i8(s): s.part(P((9,0),(3,8),(7,8),(5,15),(13,6),(9,6),(11,0)),('#ffffff','#7feaff','#3fa8d8','#1c4a78'),1)
 for k,f in zip(('chop','flour','sauce','beer','tteok','onion','spat','volt'),(i1,i2,i3,i4,i5,i6,i7,i8)): S['i_'+k]=ic(f)
-def fried(): s=Spr(22,12); s.part(P((2,6),(5,2),(11,1),(17,2),(20,6),(17,10),(10,10),(4,9)),WHT,1); s.part(E(8,3,14,8),YEL,1); return s.outline()
-S['fried']=fried()
-# 색 규칙: 적 탄=빨간 테두리, 줍는 것=민트 테두리, 내 탄=테두리 없음(먹색)
-def rim(s,c):
-    o=Spr(s.w+2,s.h+2); a=s.im.load(); g=lambda x,y:0<=x<s.w and 0<=y<s.h and a[x,y][3]
-    for y in range(-1,s.h+1):
-        for x in range(-1,s.w+1):
-            if not g(x,y) and any(g(x+i,y+j) for i,j in((1,0),(-1,0),(0,1),(0,-1))): o.p[x+1,y+1]=rgb(c)
-    o.im.alpha_composite(s.im,(1,1)); return o
-for k in('egg','gegg','begg','begg1','corn','shard','feather'): S[k]=rim(S[k],'#ff4236')
-for k in('drum','wingp','mu','fire','helmet','crate'): S['p_'+k]=rim(S[k],'#6ff0d8')
+# 화면 약속. 색만이 아니라 모양과 크기로도 갈린다.
+#  적 탄 = 흰 심 + 새빨간 몸 (다른 어떤 물체에도 쓰지 않는 조합)
+#  줍는 것 = 커다란 민트색 방울 안에 담긴 그림
+HOT=('#ff5a48','#ff2a2a','#e0102c','#4a0418')
+def hot(w,h,body,core,sh=1): s=Spr(w,h); s.part(body,HOT,sh); s.part(core,('#ffffff','#ffffff','#ffe9b0','#ff8a5a'),1); return s
+EGG=P((5,1),(6,1),(10,7),(9,11),(6,13),(5,13),(2,11),(1,7))
+S['egg']=S['gegg']=hot(12,15,EGG,E(4,6,7,10))
+S['corn']=hot(12,12,E(1,1,10,10),E(4,4,7,7)); S['shard']=hot(10,10,E(1,1,8,8),E(3,3,6,6))
+S['feather']=hot(10,18,P((4,1),(5,1),(8,9),(6,16),(3,16),(1,9)),R(4,6,5,12))
+S['begg']=hot(22,24,U(E(2,5,19,22),E(5,1,16,16)),E(6,8,15,17),3); S['begg'].dots('#ff2a2a',(9,11),(12,11),(8,14),(13,14),(10,15),(11,15))
+S['begg1']=Spr(22,24); S['begg1'].part(U(E(2,5,19,22),E(5,1,16,16)),('#ffffff','#ffd23f','#ff9a2a','#ff2a2a'),3)
+def bubble(ic,n):
+    o=Spr(n,n); o.part(E(1,1,n-2,n-2),('#d8fff4','#58ecd0','#28b8a0','#062a2c'),1); o.part(E(4,4,n-5,n-5),('#0f4a4c','#0f4a4c','#0a3638','#58ecd0'),2,False)
+    if ic: o.im.alpha_composite(ic.im,((n-ic.im.width+1)//2,(n-ic.im.height+1)//2))
+    o.dots('#ffffff',*[(n//4+a,n//4+b) for a,b in((0,1),(1,0),(0,2),(1,1),(2,0))]); return o
+for k,n in(('drum',24),('wingp',24),('mu',24),('fire',34),('helmet',34),('crate',34)): S['p_'+k]=bubble(None if k=='crate' else S[k],n)
 def pack():
     W=512; x=y=rh=0; J={}; items=sorted(S.items(),key=lambda k:-k[1].h); im=Image.new('RGBA',(W,1024))
     for k,s in items:

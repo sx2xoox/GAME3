@@ -1,18 +1,24 @@
 // 저해상도 화면에 찍고 정수배로 확대한다. 글자도 격자에 맞춰 이진화.
 import A from './atlas.js';
+import {setWorld} from './data.js';
 export const cv=document.getElementById('game');const out=cv.getContext('2d',{alpha:false});
 export const low=document.createElement('canvas');export const c=low.getContext('2d');
-export const view={W:480,H:360,fx:105,fy:0,portrait:false,k:1,s:1};
+export const view={W:640,H:360,fx:0,fy:0,portrait:false,wide:true,k:1,s:1,L:0,T:0,R:0,B:0};
 let atlas,white,imgs={};
-export async function load(progress){const files=['atlas','bg1','bg2','bg3','shop','logo'],fonts=[['G11','Galmuri11'],['G9','Galmuri9'],['GB','Galmuri11-Bold']];let n=0;const all=files.length+fonts.length,tick=()=>progress(++n/all);
+export async function load(progress){const files=['atlas','bg1','bg2','bg3','pillar','shop','logo'],fonts=[['G11','Galmuri11'],['G9','Galmuri9'],['GB','Galmuri11-Bold']];let n=0;const all=files.length+fonts.length,tick=()=>progress(++n/all);
  await Promise.all([...files.map(f=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{imgs[f]=i;tick();ok()};i.onerror=()=>no(new Error(f+'.png'));i.src=`assets/${f}.png`})),...fonts.map(async([n,f])=>{const x=new FontFace(n,`url(assets/${f}.woff2)`);await x.load();document.fonts.add(x);tick()})]);
  atlas=imgs.atlas;white=document.createElement('canvas');white.width=atlas.width;white.height=atlas.height;const w=white.getContext('2d');w.drawImage(atlas,0,0);w.globalCompositeOperation='source-in';w.fillStyle='#fff6da';w.fillRect(0,0,white.width,white.height)}
 export const img=n=>imgs[n];
-const pad=k=>parseFloat(getComputedStyle(document.body)['padding'+k[0].toUpperCase()+k.slice(1)])||0;
-export function resize(){const w=innerWidth,h=innerHeight,p=w/h<1.02;view.portrait=p;
- if(p){view.W=270;view.H=Math.round(Math.min(600,Math.max(482,270*h/w)));view.fx=0;view.fy=44}else{view.H=360;view.W=480;view.fx=105;view.fy=0}
- const s=Math.min((w-pad('left')-pad('right'))/view.W,(h-pad('top')-pad('bottom'))/view.H),dpr=Math.min(3,devicePixelRatio||1);view.s=s;view.k=Math.max(1,Math.min(6,Math.ceil(s*dpr-.02)));
- low.width=view.W;low.height=view.H;cv.width=view.W*view.k;cv.height=view.H*view.k;cv.style.width=view.W*s+'px';cv.style.height=view.H*s+'px';c.imageSmoothingEnabled=false}
+// 창을 빈틈없이 채운다. 가로 화면은 세로 360, 세로 화면은 가로 270, 정사각형에 가까우면 세로 452를 기준으로 나머지 축을 늘린다
+const safe=document.getElementById('safe');export const opt={touch:false};
+export function resize(){const w=innerWidth,h=innerHeight,a=w/h,V=view;
+ if(a<.6){V.W=270;V.H=Math.round(270/a)}else{V.H=a<1.31?452:360;V.W=Math.round(V.H*a)}V.wide=V.W>=470;const p=V.portrait=V.W<400;
+ const s=w/V.W,q=getComputedStyle(safe),n=k=>Math.ceil((parseFloat(q['padding'+k])||0)/s);V.L=n('Left');V.R=n('Right');V.T=n('Top');V.B=n('Bottom');
+ setWorld(V.W,V.H,p?V.T+38:8+V.T,p?84+V.B:20+V.B);
+ const dpr=Math.min(3,devicePixelRatio||1);V.s=s;V.k=Math.max(1,Math.min(6,Math.ceil(s*dpr-.02)));
+ low.width=V.W;low.height=V.H;cv.width=V.W*V.k;cv.height=V.H*V.k;cv.style.width=w+'px';cv.style.height=h+'px';c.imageSmoothingEnabled=false}
+/** 메뉴 조각을 (x,y)를 원점으로 그린다. 눌림 영역도 같이 옮겨진다 */
+export function at(x,y,fn){x=Math.round(x);y=Math.round(y);const a=view.fx,b=view.fy;view.fx=x;view.fy=y;c.save();c.translate(x-a,y-b);fn();c.restore();view.fx=a;view.fy=b}
 export function flush(){out.imageSmoothingEnabled=false;out.drawImage(low,0,0,cv.width,cv.height)}
 export function spr(n,x,y,o){const a=A[n];if(!a)return;const[sx,sy,w,h]=a;const px=Math.round(x-w/2),py=Math.round(y-h/2),src=o?.flash?white:atlas;if(o?.a!=null)c.globalAlpha=o.a;
  if(o?.flip){c.save();c.translate(px+w,py);c.scale(-1,1);c.drawImage(src,sx,sy,w,h,0,0,w,h);c.restore()}else if(o?.k){c.drawImage(src,sx,sy,w,h,Math.round(x-w*o.k/2),Math.round(y-h*(o.ky??o.k)/2),Math.round(w*o.k),Math.round(h*(o.ky??o.k)))}else c.drawImage(src,sx,sy,w,h,px,py,w,h);if(o?.a!=null)c.globalAlpha=1}
